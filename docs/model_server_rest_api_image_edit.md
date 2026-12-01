@@ -57,7 +57,7 @@ curl -X POST http://localhost:8000/v1/images/edits \
 | prompt | ✅ | ✅ | string (required) | A text description of the desired image(s). |
 | size | ✅ | ✅ | string or null (default: auto) | The size of the generated images. Must be in WxH format, example: `1024x768`. Default model W/H will be used when using `auto`. |
 | n | ✅ | ✅ | integer or null (default: `1`) | A number of images to generate. If you want to generate multiple images for the same combination of generation parameters and text prompts, you can use this parameter for better performance as internally computations will be performed with batch for Unet / Transformer models and text embeddings tensors will also be computed only once. |
-| input_fidelity | ⚠️ | ✅ | string or null | Control how much effort the model will exert to match the style and features, especially facial features, of input images.  (⚠️**Note**: Not supported for now - use `strength` parameter.  |
+| input_fidelity | ❌ | ✅ | string or null | Not supported. Use `strength` to control how much the input image changes. |
 | background | ❌ | ✅ | string or null (default: auto) | Allows to set transparency for the background of the generated image(s). Not supported for now. |
 | stream | ❌ | ✅ | boolean or null (default: false) | Generate the image in streaming mode. Not supported for now. |
 | style | ❌ | ✅ | string or null (default: vivid) | The style of the generated images. Recognized OpenAI settings, but not supported: vivid, natural. |
